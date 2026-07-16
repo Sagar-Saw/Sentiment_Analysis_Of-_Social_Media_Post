@@ -1,0 +1,39 @@
+{
+  "chosen_model": "linear_svc",
+  "chosen_params": {
+    "C": 0.1
+  },
+  "cv_macro_f1": 0.6980724741102533,
+  "test_accuracy": 0.6941411935953421,
+  "test_macro_f1": 0.6967879508756298,
+  "n_train_samples": 21984,
+  "n_test_samples": 5496,
+  "max_features": 5000,
+  "ngram_range": [
+    1,
+    1
+  ],
+  "leaderboard": [
+    {
+      "model": "logistic_regression",
+      "best_cv_f1_macro": 0.6946846710820781,
+      "best_params": {
+        "C": 1
+      }
+    },
+    {
+      "model": "linear_svc",
+      "best_cv_f1_macro": 0.6980724741102533,
+      "best_params": {
+        "C": 0.1
+      }
+    },
+    {
+      "model": "multinomial_nb",
+      "best_cv_f1_macro": 0.6314958327294345,
+      "best_params": {
+        "alpha": 1.0
+      }
+    }
+  ]
+}
