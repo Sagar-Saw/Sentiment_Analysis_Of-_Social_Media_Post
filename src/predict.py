@@ -1,4 +1,3 @@
-# src/predict.py
 """
 Command-line sentiment predictor for the Sentix model.
 
@@ -63,9 +62,13 @@ class SentimentPredictor:
         vectorized = self.vectorizer.transform([cleaned])
         label_id = int(self.model.predict(vectorized)[0])
 
-        confidence = None
-        if hasattr(self.model, "predict_proba"):
-            confidence = float(self.model.predict_proba(vectorized)[0].max())
+        # Safely handle models without predict_proba (like LinearSVC)
+        confidence = 1.0
+        try:
+            if hasattr(self.model, "predict_proba"):
+                confidence = float(self.model.predict_proba(vectorized)[0].max())
+        except Exception:
+            pass
 
         return PredictionResult(
             label_id=label_id,

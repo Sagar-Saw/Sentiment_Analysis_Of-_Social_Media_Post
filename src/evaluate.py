@@ -140,7 +140,7 @@ def build_metrics(y_test, y_pred) -> dict:
     return {"accuracy": acc, "report_dict": report_dict, "report_str": report_str}
 
 
-def save_text_and_json_report(metrics: dict, paths: Paths, n_test: int, elapsed: float):
+def save_text_and_json_report(metrics: dict, paths: Paths, n_test: int, elapsed: float, model_name: str):
     os.makedirs(paths.reports_dir, exist_ok=True)
 
     text_path = os.path.join(paths.reports_dir, "model_performance.txt")
@@ -159,6 +159,7 @@ def save_text_and_json_report(metrics: dict, paths: Paths, n_test: int, elapsed:
                 "n_test_samples": n_test,
                 "eval_seconds": round(elapsed, 3),
                 "accuracy": metrics["accuracy"],
+                "chosen_model": model_name,
                 "per_class": metrics["report_dict"],
             },
             f, indent=2,
@@ -225,6 +226,7 @@ def generate_report():
 
     log.info("Loading model artifacts...")
     vectorizer, model = load_artifacts(paths)
+    model_name = type(model).__name__
 
     log.info("Rebuilding held-out test split (test_size=%.2f, random_state=%d)...",
               args.test_size, args.random_state)
@@ -236,7 +238,7 @@ def generate_report():
     elapsed = time.time() - start
 
     metrics = build_metrics(y_test, y_pred)
-    text_path, json_path = save_text_and_json_report(metrics, paths, len(X_test), elapsed)
+    text_path, json_path = save_text_and_json_report(metrics, paths, len(X_test), elapsed, model_name)
     cm_path = save_confusion_matrices(y_test, y_pred, paths)
     chart_path = save_class_metrics_chart(metrics["report_dict"], paths)
 

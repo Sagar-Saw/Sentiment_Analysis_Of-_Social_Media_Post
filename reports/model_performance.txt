@@ -1,16 +1,16 @@
-SENTIX ï¿½ MODEL PERFORMANCE REPORT
+SENTIX — MODEL PERFORMANCE REPORT
 ====================================
 
 Test samples : 5496
-Eval time    : 0.10s
-Accuracy     : 75.44%
+Eval time    : 0.36s
+Accuracy     : 69.41%
 
               precision    recall  f1-score   support
 
-    Negative       0.80      0.69      0.74      1556
-     Neutral       0.69      0.80      0.74      2223
-    Positive       0.83      0.75      0.79      1717
+    Negative       0.69      0.66      0.68      1556
+     Neutral       0.65      0.69      0.67      2223
+    Positive       0.77      0.72      0.74      1717
 
-    accuracy                           0.75      5496
-   macro avg       0.77      0.75      0.76      5496
-weighted avg       0.76      0.75      0.76      5496
+    accuracy                           0.69      5496
+   macro avg       0.70      0.69      0.70      5496
+weighted avg       0.70      0.69      0.69      5496
