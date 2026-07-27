@@ -3,24 +3,17 @@ import pickle
 import json
 import os
 import sys
-import numpy as np  # Added for probability math
+import numpy as np  
 
-# Connect app.py to the 'src' folder to use the clean_text function
 sys.path.append(os.path.join(os.path.dirname(__file__), 'src'))
 from preprocess import clean_text
 
-# ─────────────────────────────────────────────────────────────────────────
-# 1. Page setup
-# ─────────────────────────────────────────────────────────────────────────
 st.set_page_config(
     page_title="Sentix AI",
     layout="wide",
     initial_sidebar_state="expanded"
 )
 
-# ─────────────────────────────────────────────────────────────────────────
-# 2. Gemini-style CSS Styling
-# ─────────────────────────────────────────────────────────────────────────
 st.markdown("""
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap');
@@ -57,9 +50,6 @@ st.markdown("""
 </style>
 """, unsafe_allow_html=True)
 
-# ─────────────────────────────────────────────────────────────────────────
-# 3. Cached model loader
-# ─────────────────────────────────────────────────────────────────────────
 @st.cache_resource
 def load_models():
     base_dir = os.path.dirname(os.path.abspath(__file__))
@@ -78,7 +68,6 @@ def load_training_metadata():
     train_meta_path = os.path.join(base_dir, 'models', 'training_metadata.json')
     eval_meta_path = os.path.join(base_dir, 'reports', 'model_performance.json')
 
-    # Fetching both Accuracy and F1-Score to match train.py standard
     if os.path.exists(train_meta_path):
         try:
             with open(train_meta_path, 'r') as f:
@@ -97,7 +86,7 @@ def load_training_metadata():
                 data = json.load(f)
             return {
                 'accuracy': data.get('accuracy'), 
-                'f1_score': None, # Old evaluate script might not have it
+                'f1_score': None, 
                 'model_name': data.get('chosen_model', 'Linear SVC')
             }
         except Exception:
@@ -113,7 +102,6 @@ except Exception:
 
 metadata = load_training_metadata()
 
-# Formatting metrics cleanly
 if metadata:
     model_display_name = metadata['model_name'].replace('_', ' ').title()
     sys_acc = f"{metadata['accuracy']*100:.2f}%" if metadata.get('accuracy') else "N/A"
@@ -123,17 +111,11 @@ else:
     sys_acc = "N/A"
     sys_f1 = "N/A"
 
-# ─────────────────────────────────────────────────────────────────────────
-# 4. Session State for Chat & History
-# ─────────────────────────────────────────────────────────────────────────
 if "messages" not in st.session_state:
     st.session_state.messages = []
 if "chat_history" not in st.session_state:
     st.session_state.chat_history = []
 
-# ─────────────────────────────────────────────────────────────────────────
-# 5. Sidebar (Gemini-style Menu + History)
-# ─────────────────────────────────────────────────────────────────────────
 with st.sidebar:
     st.markdown('<div class="new-chat-btn">', unsafe_allow_html=True)
     if st.button("➕ New chat", use_container_width=True):
@@ -161,9 +143,6 @@ with st.sidebar:
         st.markdown(f"**Macro F1-Score:** {sys_f1}")
     st.markdown("**Features:** TF-IDF")
 
-# ─────────────────────────────────────────────────────────────────────────
-# 6. Main Chat Interface
-# ─────────────────────────────────────────────────────────────────────────
 GEMINI_ICON = "https://www.gstatic.com/lamda/images/gemini_sparkle_v002_d4735304ff6292a690345.svg"
 USER_ICON = "👤"
 
@@ -196,9 +175,6 @@ for message in st.session_state.messages:
             </div>
             """, unsafe_allow_html=True)
 
-# ─────────────────────────────────────────────────────────────────────────
-# 7. Chat Input & Processing
-# ─────────────────────────────────────────────────────────────────────────
 prompt = st.chat_input("Enter text to analyze sentiment...")
 
 if prompt and model_loaded:
@@ -213,12 +189,10 @@ if prompt and model_loaded:
     sentiment_map = {0: "Negative", 1: "Neutral", 2: "Positive"}
     predicted_sentiment = sentiment_map.get(prediction, "Neutral")
     
-    # 🌟 ADVANCED PROBABILITY CALCULATION (Like train.py)
     try:
         if hasattr(model, "predict_proba"):
             proba = model.predict_proba(vectorized)[0]
         elif hasattr(model, "decision_function"):
-            # Linear SVC fallback: convert raw distance into Softmax probability percentages
             decisions = model.decision_function(vectorized)[0]
             exp_scores = np.exp(decisions - np.max(decisions))
             proba = exp_scores / exp_scores.sum()

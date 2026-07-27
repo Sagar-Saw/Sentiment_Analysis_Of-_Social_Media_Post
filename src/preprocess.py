@@ -1,4 +1,3 @@
-# src/preprocess.py
 """
 Text normalization for the Sentix sentiment pipeline.
 
@@ -14,7 +13,6 @@ short social-media text.
 import re
 from typing import FrozenSet
 
-# Negation words are excluded on purpose — "not", "no", "never" etc. carry
 # real sentiment signal and should survive stopword removal.
 STOPWORDS: FrozenSet[str] = frozenset({
     "a", "an", "the", "and", "or", "but", "if", "of", "at", "by", "for",
@@ -27,8 +25,6 @@ STOPWORDS: FrozenSet[str] = frozenset({
     "her", "its", "our", "their", "my", "your", "me", "him", "us",
 })
 
-# Expand contractions before punctuation is stripped, so "won't" doesn't
-# collapse into "wont" and lose its negation.
 _CONTRACTIONS = {
     "won't": "will not",
     "can't": "cannot",
@@ -43,7 +39,7 @@ _CONTRACTIONS = {
 
 _URL_RE = re.compile(r"http\S+|www\S+|https\S+", re.MULTILINE)
 _MENTION_RE = re.compile(r"@\w+")
-_REPEAT_CHAR_RE = re.compile(r"(.)\1{2,}")  # "sooooo" -> "soo"
+_REPEAT_CHAR_RE = re.compile(r"(.)\1{2,}")  
 _NON_ALPHA_RE = re.compile(r"[^a-z\s]")
 _MULTI_SPACE_RE = re.compile(r"\s+")
 

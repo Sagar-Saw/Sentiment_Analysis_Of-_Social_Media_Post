@@ -1,4 +1,3 @@
-# src/train.py
 """
 Trains and selects a sentiment classifier for the Sentix pipeline.
 
