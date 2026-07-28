@@ -8,7 +8,7 @@ It features custom text preprocessing, automated model selection via cross-valid
 
 ##  User Interface Preview
 
-![Sentix Web App UI](docs/ui_preview.png)
+![Sentix Web App UI](<img width="1852" height="872" alt="Image" src="https://github.com/user-attachments/assets/eb084729-fba0-4e0a-afd4-268f6ea3c601" />)
 
 ---
 
