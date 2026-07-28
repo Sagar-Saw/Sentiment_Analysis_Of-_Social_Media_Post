@@ -12,7 +12,7 @@ It features custom text preprocessing, automated model selection via cross-valid
 
 ---
 
-##  Key Features
+## 🌟 Key Features
 
 * **Custom NLP Preprocessing**: Text normalization pipeline with contraction expansion, URL/@mention removal, character de-elongation, and stopword filtering (negations preserved).
 * **Automated Model Selection**: Evaluates candidates (**Logistic Regression**, **Linear SVC**, **Multinomial Naive Bayes**) using `GridSearchCV` on Macro $F_1$-score to handle class imbalance.
@@ -30,6 +30,8 @@ SENTIX/
 │   │   └── cleaned_dataset.csv
 │   └── raw/
 │       └── Tweets.csv
+├── docs/
+│   └── ui_preview.png
 ├── models/
 │   ├── best_model.pkl
 │   ├── tfidf_vectorizer.pkl
