@@ -1,4 +1,4 @@
-# Sentix — Social Media Sentiment Analysis Engine 
+Sentix — Social Media Sentiment Analysis Engine 
 
 Sentix is an end-to-end NLP sentiment engine designed to classify social media posts (Tweets) into **Negative**, **Neutral**, or **Positive** sentiments. 
 
@@ -12,7 +12,7 @@ It features custom text preprocessing, automated model selection via cross-valid
 
 ---
 
-## 🌟 Key Features
+##  Key Features
 
 * **Custom NLP Preprocessing**: Text normalization pipeline with contraction expansion, URL/@mention removal, character de-elongation, and stopword filtering (negations preserved).
 * **Automated Model Selection**: Evaluates candidates (**Logistic Regression**, **Linear SVC**, **Multinomial Naive Bayes**) using `GridSearchCV` on Macro $F_1$-score to handle class imbalance.
@@ -24,6 +24,7 @@ It features custom text preprocessing, automated model selection via cross-valid
 
 ##  Project Structure
 
+```
 SENTIX/
 ├── data/
 │   ├── processed/
@@ -53,9 +54,9 @@ SENTIX/
 ├── app.py
 ├── README.md
 └── requirements.txt
+```
 
 ---
-
 ## Tech Stack
 
 * **Language**: Python 3.9+
