@@ -14,25 +14,22 @@ It features custom text preprocessing, automated model selection via cross-valid
 
 ##  Key Features
 
- **Custom NLP Preprocessing**: Text normalization pipeline with contraction expansion, URL/@mention removal, character de-elongation, and stopword filtering (negations preserved).
- **Automated Model Selection**: Evaluates candidates (**Logistic Regression**, **Linear SVC**, **Multinomial Naive Bayes**) using `GridSearchCV` on Macro $F_1$-score to handle class imbalance.
- **Automated Evaluation Reports**: Generates normalized confusion matrices, class metric charts, and detailed evaluation summaries (`.txt` & `.json`).
- **Developer CLI**: Terminal REPL with ANSI colored outputs and confidence metrics for fast local debugging.
- **Streamlit Web App**: Dark-mode Google Gemini-inspired interface with live confidence score breakdowns, session history, and model metadata.
+* **Custom NLP Preprocessing**: Text normalization pipeline with contraction expansion, URL/@mention removal, character de-elongation, and stopword filtering (negations preserved).
+* **Automated Model Selection**: Evaluates candidates (**Logistic Regression**, **Linear SVC**, **Multinomial Naive Bayes**) using `GridSearchCV` on Macro $F_1$-score to handle class imbalance.
+* **Automated Evaluation Reports**: Generates normalized confusion matrices, class metric charts, and detailed evaluation summaries (`.txt` & `.json`).
+* **Developer CLI**: Terminal REPL with ANSI colored outputs and confidence metrics for fast local debugging.
+* **Streamlit Web App**: Dark-mode Google Gemini-inspired interface with live confidence score breakdowns, session history, and model metadata.
 
 ---
 
-## Project Structure
+##  Project Structure
 
-```text
 SENTIX/
 ├── data/
 │   ├── processed/
 │   │   └── cleaned_dataset.csv
 │   └── raw/
 │       └── Tweets.csv
-├── docs/
-│   └── ui_preview.png
 ├── models/
 │   ├── best_model.pkl
 │   ├── tfidf_vectorizer.pkl
@@ -55,21 +52,28 @@ SENTIX/
 ├── README.md
 └── requirements.txt
 
-🛠️ Tech Stack
-# Language: Python 3.9+
-# ML & NLP: scikit-learn, pandas, numpy, nltk, re
-# Web Framework: streamlit
-# Visualization: matplotlib, seaborn
+---
 
-## Installation
+## Tech Stack
+
+* **Language**: Python 3.9+
+* **ML & NLP**: `scikit-learn`, `pandas`, `numpy`, `nltk`, `re`
+* **Web Framework**: `streamlit`
+* **Visualization**: `matplotlib`, `seaborn`
+
+---
+
+##  Quick Start
+
+### 1. Installation
 cd sentix
 
 python -m venv .venv
-source .venv/bin/activate  # On Windows: .venv\Scripts\activate
+source .venv\Scripts\activate
+
 pip install -r requirements.txt
 
-##  Dataset Setup
-
+### 2. Dataset Setup
 Place your raw labeled CSV dataset at `data/raw/Tweets.csv`. The CSV file must contain at least the following two columns:
 * `text`: Raw social media text content.
 * `sentiment`: Associated sentiment labels (`negative`, `neutral`, `positive`).
@@ -83,30 +87,30 @@ Normalizes raw social media text (URL/@mention removal, contraction expansion, s
 
 ### 2. Train Model (`src/train.py`)
 Cross-validate candidate algorithms, run hyperparameter tuning, and save the winning artifacts to `models/`:
-```bash
+
 python src/train.py
 
-### 2. Evaluate Performance
+### 3. Evaluate Performance (`src/evaluate.py`)
 Generate performance reports and plot heatmaps inside the `reports/` folder:
 
 python src/evaluate.py
 
-### 3. Terminal CLI Prediction
+### 4. Terminal CLI Prediction (`src/predict.py`)
 Run real-time sentiment inference directly from your command line interface:
 
 python src/predict.py
 
-### 4. Launch Web Interface
+### 5. Launch Web Interface (`app.py`)
 Start the interactive Streamlit application:
 
 streamlit run app.py
 
 ---
 
-## Label Mapping
+##  Label Mapping
 
 | Class Code | Label | Emoji | Color Indicator |
 | :---: | :---: | :---: | :---: |
-| 0 | Negative | 😠 | Red |
-| 1 | Neutral | 😐 | Yellow |
-| 2 | Positive | 😄 | Green |
+| **`0`** | Negative | 😠 | Red |
+| **`1`** | Neutral | 😐 | Yellow |
+| **`2`** | Positive | 😄 | Green |
